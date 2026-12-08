@@ -16,14 +16,18 @@ browser with your password.
 
 Now it opens full-screen with its own icon, and works offline after the first load.
 
-## After every monthly data refresh
+## After every update (this is how it's done today)
 
-Ask Claude: "rebuild the app" (it runs `build_app.py` in the parent folder with your
-password), then drag this folder onto Netlify again (Deploys → drag & drop). Done.
+The app is hosted on **GitHub Pages**. After Claude rebuilds the app (`build_app.py` in the
+parent folder, with your password), open your GitHub repo → Add file → Upload files → drag
+the new `index.html` from this folder → Commit changes. Only `index.html` changes; the other
+files stay. Pages redeploys in 1–2 minutes.
+
+(The Netlify setup above is the original one-time route and is no longer used.)
 
 ## Security notes
 
-- The host (Netlify) never sees your data — only the encrypted blob.
+- The host never sees your data — only the encrypted blob.
 - "Remember on this device" stores the decryption key on that device only. Don't use
   it on shared computers. To forget: clear the site's browsing data.
 - If you want a new password, rerun: python3 ../build_app.py "new-password"
